@@ -14,7 +14,7 @@ PRIVATE = re.compile(
     r"(^|/)(?:\.env(?:\..+)?|credentials[^/]*\.json|service-account[^/]*\.json|"
     r"token\.json|id_(?:rsa|ed25519)|secrets\.toml|[^/]+\.(?:pem|pfx|p12|key|kdbx|csv|tsv|"
     r"parquet|xlsx?|pbix|pbit|duckdb|jsonl|arrow|feather|sqlite3?|joblib|pkl))$|"
-    r"(^|/)(?:analyses|data|results|\.venv|\.pbi)(/|$)",
+    r"(^|/)(?:projects|\.ds|analyses|data|results|\.venv|\.pbi)(/|$)",
     re.I,
 )
 CREDENTIAL_PATTERN = re.compile(

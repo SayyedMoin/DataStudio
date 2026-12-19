@@ -4,7 +4,7 @@
 
 **VERIFIED** Doctor opens the Git index and scans `git ls-files --cached --others --exclude-standard -z` paths on disk. It checks the staged bytes separately, even when a file has since been edited. A newly initialised ZIP can show zero indexed files with a positive working-tree count. An empty scan warns. Forced additions of analyses, known data and secret paths, and notebooks with outputs, execution counts, attachments or widget state are rejected. Tests use synthetic strings and temporary repositories.
 
-**VERIFIED** The guard checks names, common credential patterns and notebook fields. It rejects non-regular entries and files larger than 8 MiB. It does not classify arbitrary personal information, read history, inspect ignored untracked files or detect every possible credential. Keep everything synthetic, including the contents of SQL and Markdown. Files under `analyses/` stay local. Copy only reviewed, sanitised source to a tracked directory.
+**VERIFIED** The guard checks names, common credential patterns and notebook fields. It rejects non-regular entries and files larger than 8 MiB. It does not classify arbitrary personal information, read history, inspect ignored untracked files or detect every possible credential. Keep everything synthetic, including the contents of SQL and Markdown. Local projects, .ds and analyses stay outside Git. Copy only reviewed, sanitised source to a tracked directory.
 
 ## Activate the hook once per clone
 

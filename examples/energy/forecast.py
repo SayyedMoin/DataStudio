@@ -10,7 +10,7 @@ def evaluate(root=None):
     from sklearn.linear_model import Ridge
     from sklearn.metrics import mean_absolute_error
 
-    from studio.config import ROOT, connect
+    from examples.energy.config import ROOT, connect
 
     with connect(root or ROOT) as db:
         df = db.execute("""

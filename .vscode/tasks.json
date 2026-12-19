@@ -2,6 +2,125 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "DS: New Project",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "new",
+        "${input:project}",
+        "--template",
+        "${input:kind}",
+        "--compute",
+        "${input:compute}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Open Project",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "use",
+        "${input:existing}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Select the active folder by name. Use List Projects for names."
+    },
+    {
+      "label": "DS: List Projects",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "list"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Project Status",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "status"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "DS: New Analysis",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
@@ -10,7 +129,8 @@
       },
       "args": [
         "-m",
-        "studio.analysis",
+        "studio",
+        "analysis",
         "${input:analysisName}"
       ],
       "options": {
@@ -30,7 +150,7 @@
       "problemMatcher": []
     },
     {
-      "label": "DS: Build energy data",
+      "label": "DS: Import Data",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": {
@@ -38,7 +158,185 @@
       },
       "args": [
         "-m",
-        "studio.pipeline"
+        "studio",
+        "import",
+        "${input:source}",
+        "--as",
+        "${input:alias}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Profile Data",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "profile"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Run SQL file",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "sql",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Run SQL selection",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "sql",
+        "${file}",
+        "--selection"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "DS_SQL_SELECTION": "${selectedText}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Run Python",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "python",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Run Notebook",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "notebook",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Build Pipeline",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "build"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
@@ -61,7 +359,7 @@
       }
     },
     {
-      "label": "DS: Build scaled sample",
+      "label": "DS: Run All",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": {
@@ -69,135 +367,37 @@
       },
       "args": [
         "-m",
-        "studio.pipeline",
-        "--scale",
-        "${input:scale}"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONUTF8": "1",
-          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-          "OMP_NUM_THREADS": "1",
-          "OPENBLAS_NUM_THREADS": "1"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "detail": "Replaces the generated sample. Scale 1 restores the default."
-    },
-    {
-      "label": "DS: Run SQL file",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "args": [
-        "-m",
-        "studio.query",
-        "${file}"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONUTF8": "1",
-          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-          "OMP_NUM_THREADS": "1",
-          "OPENBLAS_NUM_THREADS": "1"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "detail": "Run one statement from the active saved .sql file."
-    },
-    {
-      "label": "DS: Run SQL selection",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "args": [
-        "-m",
-        "studio.query",
-        "${file}",
-        "--selection"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONUTF8": "1",
-          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-          "OMP_NUM_THREADS": "1",
-          "OPENBLAS_NUM_THREADS": "1",
-          "DS_SQL_SELECTION": "${selectedText}"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "detail": "Only with a highlighted SQL statement."
-    },
-    {
-      "label": "DS: Test",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "args": [
-        "-m",
-        "pytest",
-        "-q"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONUTF8": "1",
-          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-          "OMP_NUM_THREADS": "1",
-          "OPENBLAS_NUM_THREADS": "1"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "group": {
-        "kind": "test",
-        "isDefault": true
-      }
-    },
-    {
-      "label": "DS: Lint",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "args": [
-        "-m",
-        "ruff",
-        "check",
         "studio",
-        "tests",
-        "tools",
-        "doctor.py",
-        "dashboard.py"
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Run the selected project's workflow in project.yml order."
+    },
+    {
+      "label": "DS: Data Quality",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "quality"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
@@ -224,7 +424,8 @@
       },
       "args": [
         "-m",
-        "studio.dbt_build"
+        "studio",
+        "dbt"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
@@ -243,7 +444,7 @@
       "problemMatcher": []
     },
     {
-      "label": "DS: Data Quality",
+      "label": "DS: Train Model",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": {
@@ -251,70 +452,8 @@
       },
       "args": [
         "-m",
-        "studio.quality"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONUTF8": "1",
-          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-          "OMP_NUM_THREADS": "1",
-          "OPENBLAS_NUM_THREADS": "1"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "detail": "Reconcile published Parquet files without rebuilding."
-    },
-    {
-      "label": "DS: Run Everything",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "args": [
-        "-m",
-        "pytest",
-        "-q"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PYTHONUTF8": "1",
-          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-          "OMP_NUM_THREADS": "1",
-          "OPENBLAS_NUM_THREADS": "1"
-        }
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": [],
-      "detail": "Rebuild the default sample, run dbt, audit the data, then run pytest.",
-      "dependsOrder": "sequence",
-      "dependsOn": [
-        "DS: Build energy data",
-        "DS: dbt build",
-        "DS: Data Quality"
-      ]
-    },
-    {
-      "label": "DS: Forecast",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "args": [
-        "-m",
-        "studio.forecast"
+        "studio",
+        "train"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
@@ -331,6 +470,150 @@
         "clear": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "DS: Run Agent",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "agent"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Export Results",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "export"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Sync Environment",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "sync"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Lint",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "lint"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DS: Test",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "studio",
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
     },
     {
       "label": "DS: Start Streamlit",
@@ -341,14 +624,9 @@
       },
       "args": [
         "-m",
-        "streamlit",
-        "run",
-        "dashboard.py",
-        "--server.address=127.0.0.1",
-        "--server.port=8501",
-        "--server.headless=true",
-        "--browser.gatherUsageStats=false",
-        "--server.fileWatcherType=none"
+        "studio",
+        "dashboard",
+        "--server.address=127.0.0.1"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
@@ -366,7 +644,7 @@
       },
       "problemMatcher": [],
       "isBackground": true,
-      "detail": "NEEDS-DEVICE-CHECK | No readiness matcher. Wait for the URL and use Browser: Open Integrated Browser."
+      "detail": "NEEDS-DEVICE-CHECK | Open http://127.0.0.1:8501 manually after startup."
     },
     {
       "label": "DS: Doctor",
@@ -394,19 +672,89 @@
         "clear": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "DS: Test Framework",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
     }
   ],
   "inputs": [
     {
-      "id": "analysisName",
+      "id": "project",
       "type": "promptString",
-      "description": "Analysis name (lowercase, e.g. retail-demand)"
+      "description": "New project name (lowercase)"
     },
     {
-      "id": "scale",
+      "id": "existing",
       "type": "promptString",
-      "description": "Positive multiple of 1,000 meters. Start small on 8 GB.",
-      "default": "1"
+      "description": "Existing project name, or @name for a bundled example"
+    },
+    {
+      "id": "analysisName",
+      "type": "promptString",
+      "description": "Analysis name (lowercase)"
+    },
+    {
+      "id": "source",
+      "type": "promptString",
+      "description": "Absolute path of a synthetic local source"
+    },
+    {
+      "id": "alias",
+      "type": "promptString",
+      "description": "SQL view to register",
+      "default": "dataset"
+    },
+    {
+      "id": "kind",
+      "type": "pickString",
+      "description": "Project template",
+      "options": [
+        "analytics",
+        "engineering",
+        "science",
+        "bi",
+        "ai",
+        "full",
+        "blank"
+      ],
+      "default": "analytics"
+    },
+    {
+      "id": "compute",
+      "type": "pickString",
+      "description": "Notebook preference only. CLI execution stays local.",
+      "options": [
+        "local",
+        "colab",
+        "databricks",
+        "fabric"
+      ],
+      "default": "local"
     }
   ]
 }

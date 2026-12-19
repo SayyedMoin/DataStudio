@@ -5,7 +5,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from studio import pipeline, quality, query
+from examples.energy import pipeline, quality
+from studio import query
 
 
 def snapshot(root):

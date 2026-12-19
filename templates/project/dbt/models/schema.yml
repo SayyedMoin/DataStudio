@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: summary
+    columns:
+      - name: total_rows
+        data_tests: [not_null]

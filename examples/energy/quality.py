@@ -6,9 +6,9 @@ from pathlib import Path
 
 import duckdb
 
-from studio.config import ROOT, connect
-from studio.pipeline import KEY, require, same_rows
-from studio.publish import ensure_idle
+from examples.energy.config import ROOT, connect
+from examples.energy.pipeline import KEY, require, same_rows
+from examples.energy.publish import ensure_idle
 
 
 def check(root=ROOT):
@@ -102,7 +102,7 @@ if __name__ == "__main__":
         print(check())
     except (KeyError, OSError, ValueError, RuntimeError, duckdb.Error) as exc:
         print(
-            f"FAIL  Data Quality | {exc} | Inspect the files or run DS: Build energy data.",
+            f"FAIL  Data Quality | {exc} | Inspect the files or run ds.cmd --project @energy build.",
             file=sys.stderr,
         )
         sys.exit(1)

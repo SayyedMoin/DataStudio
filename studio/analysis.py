@@ -19,7 +19,7 @@ def create(name, root=ROOT):
         raise ValueError("Choose a local analyses directory.")
     dest.mkdir(parents=True, exist_ok=True)
     for file in FILES:
-        source = (root / "templates" / file).read_bytes()
+        source = (ROOT / "templates" / file).read_bytes()
         try:
             with (dest / file).open("xb") as output:
                 output.write(source)

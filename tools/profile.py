@@ -50,15 +50,13 @@ def profile(manifest):
         "Parquet preview": {
             "scope": "sql",
             "prefix": "dspq",
-            "body": [
-                "SELECT * FROM read_parquet('data/gold/${1:FactDaily}.parquet') LIMIT ${2:50};"
-            ],
+            "body": ["SELECT * FROM read_parquet('data/gold/${1:output}.parquet') LIMIT ${2:50};"],
         },
         "Duplicate key": {
             "scope": "sql",
             "prefix": "dsgrain",
             "body": [
-                "SELECT ${1:meter_id, day_utc}, count(*) AS n FROM ${2:daily}",
+                "SELECT ${1:id}, count(*) AS n FROM ${2:dataset}",
                 "GROUP BY ALL HAVING n > 1;",
             ],
         },
@@ -110,133 +108,144 @@ def tasks():
             task["detail"] = detail
         entries.append(task)
 
-    add("New Analysis", ["-m", "studio.analysis", "${input:analysisName}"])
-    add("Build energy data", ["-m", "studio.pipeline"], group="build")
-    add(
-        "Build scaled sample",
-        ["-m", "studio.pipeline", "--scale", "${input:scale}"],
-        detail="Replaces the generated sample. Scale 1 restores the default.",
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from studio.workbench import TEMPLATES
+
+    def task(label, *args, **kwargs):
+        add(label, ["-m", "studio", *args], **kwargs)
+
+    task(
+        "New Project",
+        "new",
+        "${input:project}",
+        "--template",
+        "${input:kind}",
+        "--compute",
+        "${input:compute}",
     )
-    add(
-        "Run SQL file",
-        ["-m", "studio.query", "${file}"],
-        detail="Run one statement from the active saved .sql file.",
+    task(
+        "Open Project",
+        "use",
+        "${input:existing}",
+        detail="Select the active folder by name. Use List Projects for names.",
     )
-    add(
+    task("List Projects", "list")
+    task("Project Status", "status")
+    task("New Analysis", "analysis", "${input:analysisName}")
+    task("Import Data", "import", "${input:source}", "--as", "${input:alias}")
+    task("Profile Data", "profile")
+    task("Run SQL file", "sql", "${file}")
+    task(
         "Run SQL selection",
-        ["-m", "studio.query", "${file}", "--selection"],
+        "sql",
+        "${file}",
+        "--selection",
         env={"DS_SQL_SELECTION": "${selectedText}"},
-        detail="Only with a highlighted SQL statement.",
     )
-    add("Test", ["-m", "pytest", "-q"], group="test")
-    add("Lint", ["-m", "ruff", "check", "studio", "tests", "tools", "doctor.py", "dashboard.py"])
-    add("dbt build", ["-m", "studio.dbt_build"])
-    add(
-        "Data Quality",
-        ["-m", "studio.quality"],
-        detail="Reconcile published Parquet files without rebuilding.",
-    )
-    add(
-        "Run Everything",
-        ["-m", "pytest", "-q"],
-        detail="Rebuild the default sample, run dbt, audit the data, then run pytest.",
-    )
-    entries[-1].update(
-        dependsOrder="sequence",
-        dependsOn=["DS: Build energy data", "DS: dbt build", "DS: Data Quality"],
-    )
-    add("Forecast", ["-m", "studio.forecast"])
-    add(
+    task("Run Python", "python", "${file}")
+    task("Run Notebook", "notebook", "${file}")
+    task("Build Pipeline", "build", group="build")
+    task("Run All", "all", detail="Run the selected project's workflow in project.yml order.")
+    for label, cmd in [
+        ("Data Quality", "quality"),
+        ("dbt build", "dbt"),
+        ("Train Model", "train"),
+        ("Run Agent", "agent"),
+        ("Export Results", "export"),
+        ("Sync Environment", "sync"),
+        ("Lint", "lint"),
+    ]:
+        task(label, cmd)
+    task("Test", "test", group="test")
+    task(
         "Start Streamlit",
-        [
-            "-m",
-            "streamlit",
-            "run",
-            "dashboard.py",
-            "--server.address=127.0.0.1",
-            "--server.port=8501",
-            "--server.headless=true",
-            "--browser.gatherUsageStats=false",
-            "--server.fileWatcherType=none",
-        ],
+        "dashboard",
+        "--server.address=127.0.0.1",
         background=True,
-        detail="NEEDS-DEVICE-CHECK | No readiness matcher. Wait for the URL and use Browser: Open Integrated Browser.",
+        detail="NEEDS-DEVICE-CHECK | Open http://127.0.0.1:8501 manually after startup.",
     )
     add("Doctor", ["-B", "doctor.py"])
+    add("Test Framework", ["-m", "pytest", "-q"])
+
+    def prompt(name, desc):
+        return dict(id=name, type="promptString", description=desc)
+
     return {
         "version": "2.0.0",
         "tasks": entries,
         "inputs": [
-            {
-                "id": "analysisName",
-                "type": "promptString",
-                "description": "Analysis name (lowercase, e.g. retail-demand)",
-            },
-            {
-                "id": "scale",
-                "type": "promptString",
-                "description": "Positive multiple of 1,000 meters. Start small on 8 GB.",
-                "default": "1",
-            },
+            prompt("project", "New project name (lowercase)"),
+            prompt("existing", "Existing project name, or @name for a bundled example"),
+            prompt("analysisName", "Analysis name (lowercase)"),
+            prompt("source", "Absolute path of a synthetic local source"),
+            {**prompt("alias", "SQL view to register"), "default": "dataset"},
+            dict(
+                id="kind",
+                type="pickString",
+                description="Project template",
+                options=list(TEMPLATES),
+                default="analytics",
+            ),
+            dict(
+                id="compute",
+                type="pickString",
+                description="Notebook preference only. CLI execution stays local.",
+                options=["local", "colab", "databricks", "fabric"],
+                default="local",
+            ),
         ],
     }
 
 
 def launch():
     root = "${workspaceFolder}"
-    configurations = []
-    for label, module, args in [
-        ("Build energy data", "studio.pipeline", []),
-        ("Run SQL file", "studio.query", ["${file}"]),
-        ("Data Quality", "studio.quality", []),
-        ("Test", "pytest", ["-x", "-q"]),
-        ("Forecast", "studio.forecast", []),
-    ]:
-        configurations.append(
-            {
-                "name": "DS: " + label,
-                "type": "debugpy",
-                "request": "launch",
-                "module": module,
-                "args": args,
-                "cwd": root,
-                "python": root + "/.venv/bin/python",
-                "windows": {"python": root + r"\.venv\Scripts\python.exe"},
-                "console": "integratedTerminal",
-                "justMyCode": True,
-                "env": {
-                    "PYTHONUTF8": "1",
-                    "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-                    "OMP_NUM_THREADS": "1",
-                    "OPENBLAS_NUM_THREADS": "1",
-                },
-            }
+    configs = []
+    for t in tasks()["tasks"]:
+        if t["label"] not in (
+            "DS: Run All",
+            "DS: Run SQL file",
+            "DS: Run Python",
+            "DS: Data Quality",
+            "DS: Build Pipeline",
+            "DS: Test",
+        ):
+            continue
+        configs.append(
+            dict(
+                name=t["label"],
+                type="debugpy",
+                request="launch",
+                module="studio",
+                args=t["args"][2:],
+                python=t["command"],
+                windows={"python": t["windows"]["command"]},
+                cwd=root,
+                env=t["options"]["env"],
+                console="integratedTerminal",
+                subProcess=True,
+            )
         )
-    return {"version": "0.2.0", "configurations": configurations}
+    return {"version": "0.2.0", "configurations": configs}
 
 
 def workspace_snippets():
     return {
-        "Daily exceptions": {
+        "Preview table": {
             "scope": "sql",
-            "prefix": "dsreview",
-            "description": "Review meter-days by absolute gap",
-            "body": [
-                "SELECT meter_id, day_utc, status, abs_gap_gbp",
-                "FROM daily WHERE status = '${1:Check billing}'",
-                "ORDER BY abs_gap_gbp DESC, meter_id, day_utc LIMIT ${2:50};",
-            ],
+            "prefix": "dspreview",
+            "body": ["SELECT * FROM ${1:dataset} LIMIT ${2:100};"],
         },
-        "Local DuckDB preview": {
+        "Project DuckDB": {
             "scope": "python",
             "prefix": "dsduck",
-            "description": "Use the local DuckDB settings and a bounded DataFrame",
             "body": [
                 "from studio.config import connect",
-                "",
-                "with connect() as db:",
-                '    df = db.sql("SELECT * FROM ${1:daily} LIMIT ${2:100}").df()',
-                "df.head()",
+                "from studio.workbench import current",
+                "with connect(current()) as db:",
+                '    df = db.sql("select * from ${1:dataset} limit 100").df()',
+                "print(df.head())",
             ],
         },
     }

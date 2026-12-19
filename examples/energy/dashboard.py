@@ -2,7 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from studio.config import ROOT, connect
+from examples.energy.config import ROOT, connect
 
 
 def dashboard(root: Path):
@@ -17,7 +17,7 @@ def dashboard(root: Path):
     if not all(
         (root / "data/gold" / name).exists() for name in ["FactDaily.parquet", "DimMeter.parquet"]
     ):
-        st.info("Run DS: Build energy data and refresh this tab.")
+        st.info("Run ds.cmd --project @energy build and refresh this tab.")
         return
     with connect(root) as db:
         options = [

@@ -7,13 +7,14 @@ from pathlib import Path
 import duckdb
 from dotenv import dotenv_values
 
-from studio.publish import ensure_idle
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def settings(root=ROOT):
-    values = dotenv_values(root / ".env", interpolate=False)
+    values = {
+        **dotenv_values(ROOT / ".env", interpolate=False),
+        **dotenv_values(root / ".env", interpolate=False),
+    }
 
     def value(name, default):
         return os.environ.get(name, values.get(name, default) or "").strip()
@@ -28,19 +29,33 @@ def settings(root=ROOT):
 
 
 def connect(root=ROOT, *, views=True):
-    if views:
-        ensure_idle(root)
+    import yaml
+
+    root = Path(root).resolve()
+    if (root / "data/.publishing").exists():
+        raise RuntimeError("Refresh in progress or interrupted. Inspect the project data first.")
     db = duckdb.connect(config=settings(root))
-    # This project only uses built-in local formats.
     db.execute("SET autoinstall_known_extensions=false")
     db.execute("SET autoload_known_extensions=false")
-    if views:
-        for name, path in {
-            "daily": "gold/FactDaily.parquet",
-            "meters": "gold/DimMeter.parquet",
-            "readings": "silver/readings.parquet",
-        }.items():
-            f = root / "data" / path
-            if f.is_file():
-                db.read_parquet(str(f)).create_view(name)
+    manifest = root / "project.yml"
+    if views and manifest.is_file():
+        sources = yaml.safe_load(manifest.read_text(encoding="utf-8")).get("sources", {})
+        for name, relative in sources.items():
+            path = (root / relative).resolve()
+            if (
+                not path.is_relative_to(root)
+                or not re.fullmatch(r"[A-Za-z_]\w*", name)
+                or any(c in relative for c in "*?[]")
+            ):
+                raise ValueError("Use a local source file and a simple SQL view name")
+            if path.is_file():
+                reader = {
+                    ".csv": db.read_csv,
+                    ".parquet": db.read_parquet,
+                    ".json": db.read_json,
+                    ".jsonl": db.read_json,
+                }.get(path.suffix.lower())
+                if not reader:
+                    raise ValueError(f"Unsupported source {path.name}")
+                reader(str(path)).create_view(name)
     return db

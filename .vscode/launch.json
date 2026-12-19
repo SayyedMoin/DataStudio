@@ -2,109 +2,138 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "DS: Build energy data",
-      "type": "debugpy",
-      "request": "launch",
-      "module": "studio.pipeline",
-      "args": [],
-      "cwd": "${workspaceFolder}",
-      "python": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      },
-      "console": "integratedTerminal",
-      "justMyCode": true,
-      "env": {
-        "PYTHONUTF8": "1",
-        "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-        "OMP_NUM_THREADS": "1",
-        "OPENBLAS_NUM_THREADS": "1"
-      }
-    },
-    {
       "name": "DS: Run SQL file",
       "type": "debugpy",
       "request": "launch",
-      "module": "studio.query",
+      "module": "studio",
       "args": [
+        "sql",
         "${file}"
       ],
-      "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/bin/python",
       "windows": {
         "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
       },
-      "console": "integratedTerminal",
-      "justMyCode": true,
+      "cwd": "${workspaceFolder}",
       "env": {
         "PYTHONUTF8": "1",
         "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1"
-      }
+      },
+      "console": "integratedTerminal",
+      "subProcess": true
+    },
+    {
+      "name": "DS: Run Python",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "studio",
+      "args": [
+        "python",
+        "${file}"
+      ],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "console": "integratedTerminal",
+      "subProcess": true
+    },
+    {
+      "name": "DS: Build Pipeline",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "studio",
+      "args": [
+        "build"
+      ],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "console": "integratedTerminal",
+      "subProcess": true
+    },
+    {
+      "name": "DS: Run All",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "studio",
+      "args": [
+        "all"
+      ],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "console": "integratedTerminal",
+      "subProcess": true
     },
     {
       "name": "DS: Data Quality",
       "type": "debugpy",
       "request": "launch",
-      "module": "studio.quality",
-      "args": [],
-      "cwd": "${workspaceFolder}",
+      "module": "studio",
+      "args": [
+        "quality"
+      ],
       "python": "${workspaceFolder}/.venv/bin/python",
       "windows": {
         "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
       },
-      "console": "integratedTerminal",
-      "justMyCode": true,
+      "cwd": "${workspaceFolder}",
       "env": {
         "PYTHONUTF8": "1",
         "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1"
-      }
+      },
+      "console": "integratedTerminal",
+      "subProcess": true
     },
     {
       "name": "DS: Test",
       "type": "debugpy",
       "request": "launch",
-      "module": "pytest",
+      "module": "studio",
       "args": [
-        "-x",
-        "-q"
+        "test"
       ],
-      "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/bin/python",
       "windows": {
         "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
       },
-      "console": "integratedTerminal",
-      "justMyCode": true,
+      "cwd": "${workspaceFolder}",
       "env": {
         "PYTHONUTF8": "1",
         "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1"
-      }
-    },
-    {
-      "name": "DS: Forecast",
-      "type": "debugpy",
-      "request": "launch",
-      "module": "studio.forecast",
-      "args": [],
-      "cwd": "${workspaceFolder}",
-      "python": "${workspaceFolder}/.venv/bin/python",
-      "windows": {
-        "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
       },
       "console": "integratedTerminal",
-      "justMyCode": true,
-      "env": {
-        "PYTHONUTF8": "1",
-        "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
-        "OMP_NUM_THREADS": "1",
-        "OPENBLAS_NUM_THREADS": "1"
-      }
+      "subProcess": true
     }
   ]
 }

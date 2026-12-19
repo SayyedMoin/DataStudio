@@ -7,7 +7,8 @@ import pyarrow.parquet as pq
 import pytest
 
 import doctor
-from studio import guard, pipeline, quality, query
+from examples.energy import pipeline, quality
+from studio import guard, query
 from studio.config import ROOT, connect
 from tools.profile import rendered
 
@@ -187,14 +188,9 @@ def test_quality_detects_corrupt_fact_without_repair(tmp_path):
 def test_workspace_debug_snippets_tasks_and_links():
     resources = rendered()
     tasks = {t["label"]: t for t in resources[".vscode/tasks.json"]["tasks"]}
-    task = tasks["DS: Run Everything"]
-    assert task["dependsOrder"] == "sequence"
-    assert [tasks[name]["args"][1] for name in task["dependsOn"]] == [
-        "studio.pipeline",
-        "studio.dbt_build",
-        "studio.quality",
-    ]
-    assert task["args"] == ["-m", "pytest", "-q"]
+    assert tasks["DS: Run All"]["args"] == ["-m", "studio", "all"]
+    assert tasks["DS: Build Pipeline"]["args"] == ["-m", "studio", "build"]
+    assert "energy" not in json.dumps(resources).lower()
     for config in resources[".vscode/launch.json"]["configurations"]:
         assert config["type"] == "debugpy" and config["name"] in tasks
         assert config["windows"]["python"].endswith(r".venv\Scripts\python.exe")

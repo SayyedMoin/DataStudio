@@ -156,7 +156,7 @@ def long_paths():
 def path_length(root=ROOT):
     tracked = [
         p
-        for part in ["dbt", "powerbi", "notebooks", "tools", ".vscode"]
+        for part in ["examples", "templates", "studio", "notebooks", "tools", ".vscode"]
         for p in (root / part).rglob("*")
         if p.is_file() and "target" not in p.parts
     ]

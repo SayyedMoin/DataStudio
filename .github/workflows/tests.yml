@@ -37,12 +37,15 @@ jobs:
             throw "Bootstrap modified .env"
           }
       - run: uv run --locked python -B -m studio.guard --index-only
-      - run: uv run --locked ruff check studio tests tools doctor.py dashboard.py
+      - run: uv run --locked ruff check studio tests tools doctor.py examples
       - run: uv run --locked python -m pytest -q
-      - run: uv run --locked python -m studio.pipeline
-      - run: uv run --locked python -m studio.dbt_build
-      - run: uv run --locked python -m studio.quality
-      - run: uv run --locked python -m studio.forecast
+      - run: uv run --locked python -m studio new smoke --template full
+      - run: uv run --locked python -m studio all
+      - run: uv run --locked python -m studio notebook
+      - run: uv run --locked python -m studio --project "@energy" all
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: call ds.cmd setup && call ds.cmd status && call ds.cmd sql
       - name: Exercise Windows file sharing and retry
         if: runner.os == 'Windows'
         run: uv run --locked python -m tools.check_windows_locks

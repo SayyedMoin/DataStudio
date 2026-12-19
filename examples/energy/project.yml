@@ -1,0 +1,14 @@
+name: energy
+workflow: [build, dbt, quality, sql, train]
+sources:
+  daily: data/gold/FactDaily.parquet
+  meters: data/gold/DimMeter.parquet
+  readings: data/silver/readings.parquet
+steps:
+  build: pipeline.py
+  dbt: dbt
+  quality: quality.py
+  sql: sql/explore.sql
+  train: forecast.py
+  dashboard: dashboard.py
+  notebook: explore.ipynb

@@ -9,3 +9,4 @@
 *.duckdb binary
 *.pbix binary
 .githooks/* text eol=lf
+*.cmd text eol=crlf

@@ -5,9 +5,10 @@ import re
 import pyarrow.parquet as pq
 import pytest
 
-from studio import pipeline
-from studio.config import ROOT, connect, settings
-from studio.forecast import evaluate
+from examples.energy import pipeline
+from examples.energy.config import ROOT, connect
+from examples.energy.forecast import evaluate
+from studio.config import settings
 
 
 def fingerprint(root):

@@ -46,3 +46,6 @@ analyses/
 *.jsonl
 *.sqlite*
 *.tsv
+
+projects/
+.ds/

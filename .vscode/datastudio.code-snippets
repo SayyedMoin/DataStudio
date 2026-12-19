@@ -1,24 +1,20 @@
 {
-  "Daily exceptions": {
+  "Preview table": {
     "scope": "sql",
-    "prefix": "dsreview",
-    "description": "Review meter-days by absolute gap",
+    "prefix": "dspreview",
     "body": [
-      "SELECT meter_id, day_utc, status, abs_gap_gbp",
-      "FROM daily WHERE status = '${1:Check billing}'",
-      "ORDER BY abs_gap_gbp DESC, meter_id, day_utc LIMIT ${2:50};"
+      "SELECT * FROM ${1:dataset} LIMIT ${2:100};"
     ]
   },
-  "Local DuckDB preview": {
+  "Project DuckDB": {
     "scope": "python",
     "prefix": "dsduck",
-    "description": "Use the local DuckDB settings and a bounded DataFrame",
     "body": [
       "from studio.config import connect",
-      "",
-      "with connect() as db:",
-      "    df = db.sql(\"SELECT * FROM ${1:daily} LIMIT ${2:100}\").df()",
-      "df.head()"
+      "from studio.workbench import current",
+      "with connect(current()) as db:",
+      "    df = db.sql(\"select * from ${1:dataset} limit 100\").df()",
+      "print(df.head())"
     ]
   }
 }

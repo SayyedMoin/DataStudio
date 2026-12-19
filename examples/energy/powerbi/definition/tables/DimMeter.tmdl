@@ -19,6 +19,6 @@ table DimMeter
 		mode: import
 		source =
 				let
-				    Source = Parquet.Document(File.Contents("C:\ds\data\gold\DimMeter.parquet"))
+				    Source = Parquet.Document(File.Contents("C:\ds\examples\energy\data\gold\DimMeter.parquet"))
 				in
 				    Source

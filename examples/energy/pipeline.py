@@ -5,8 +5,8 @@ import json
 import tempfile
 from pathlib import Path
 
-from studio.config import ROOT, connect
-from studio.publish import ensure_idle, publish
+from examples.energy.config import ROOT, connect
+from examples.energy.publish import ensure_idle, publish
 
 KEY = "meter_id, day_utc, slot"
 MERGE = """

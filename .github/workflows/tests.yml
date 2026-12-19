@@ -1,0 +1,48 @@
+name: datastudio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      UV_MANAGED_PYTHON: "1"
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # astral-sh/setup-uv v10.4.0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: "0.13.15"
+      - run: uv python install 3.12 --no-bin
+      - run: uv sync --managed-python --locked --no-build
+      - name: Check bootstrap twice on Windows without the VS Code CLI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./bootstrap.ps1
+          $before = Get-FileHash .env
+          $when = (Get-Item .env).LastWriteTimeUtc
+          ./bootstrap.ps1
+          if ((Get-FileHash .env).Hash -ne $before.Hash -or (Get-Item .env).LastWriteTimeUtc -ne $when) {
+            throw "Bootstrap modified .env"
+          }
+      - run: uv run --locked python -B -m studio.guard --index-only
+      - run: uv run --locked ruff check studio tests tools doctor.py dashboard.py
+      - run: uv run --locked python -m pytest -q
+      - run: uv run --locked python -m studio.pipeline
+      - run: uv run --locked python -m studio.dbt_build
+      - run: uv run --locked python -m studio.quality
+      - run: uv run --locked python -m studio.forecast
+      - name: Exercise Windows file sharing and retry
+        if: runner.os == 'Windows'
+        run: uv run --locked python -m tools.check_windows_locks

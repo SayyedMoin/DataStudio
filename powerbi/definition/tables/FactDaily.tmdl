@@ -1,0 +1,63 @@
+table FactDaily
+
+	measure 'Meter days' = COUNTROWS(FactDaily)
+		formatString: #,0
+
+	measure 'Missing intervals' = SUM(FactDaily[missing_slots])
+		formatString: #,0
+
+	measure 'Complete %' = DIVIDE(48 * [Meter days] - [Missing intervals], 48 * [Meter days])
+		formatString: 0.00%
+
+	measure 'Review GBP' = CALCULATE(SUM(FactDaily[abs_gap_gbp]), KEEPFILTERS(FactDaily[status] = "Check billing"))
+		formatString: £#,0.00
+
+	column meter_id
+		dataType: int64
+		sourceColumn: meter_id
+		summarizeBy: none
+
+	column day_utc
+		dataType: dateTime
+		sourceColumn: day_utc
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+
+	column missing_slots
+		dataType: int64
+		sourceColumn: missing_slots
+		summarizeBy: sum
+
+	column observed_kwh
+		dataType: double
+		sourceColumn: observed_kwh
+		summarizeBy: sum
+
+	column billed_kwh
+		dataType: double
+		sourceColumn: billed_kwh
+		summarizeBy: sum
+
+	column signed_gap_kwh
+		dataType: double
+		sourceColumn: signed_gap_kwh
+		summarizeBy: sum
+
+	column abs_gap_gbp
+		dataType: double
+		sourceColumn: abs_gap_gbp
+		summarizeBy: sum
+
+	column status
+		dataType: string
+		sourceColumn: status
+		summarizeBy: none
+
+	partition FactDaily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\ds\data\gold\FactDaily.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"day_utc", type datetime}})
+				in
+				    Typed

@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "ms-toolsai.datawrangler",
+    "Google.colab",
+    "innoverio.vscode-dbt-power-user",
+    "analysis-services.TMDL",
+    "GitHub.vscode-pull-request-github",
+    "openai.chatgpt",
+    "mechatroner.rainbow-csv",
+    "dvirtz.parquet-viewer"
+  ]
+}

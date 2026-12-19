@@ -1,0 +1,10 @@
+datastudio:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DS_WAREHOUSE', '../results/analytics.duckdb') }}"
+      threads: "{{ env_var('DUCKDB_THREADS', '2') | int }}"
+      settings:
+        threads: "{{ env_var('DUCKDB_THREADS', '2') | int }}"
+        memory_limit: "{{ env_var('DUCKDB_MEMORY_LIMIT', '2GB') }}"

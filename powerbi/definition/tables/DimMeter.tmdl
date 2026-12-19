@@ -1,0 +1,24 @@
+table DimMeter
+
+	column meter_id
+		dataType: int64
+		sourceColumn: meter_id
+		summarizeBy: none
+
+	column segment
+		dataType: string
+		sourceColumn: segment
+		summarizeBy: none
+
+	column pence_per_kwh
+		dataType: int64
+		sourceColumn: pence_per_kwh
+		summarizeBy: none
+
+	partition DimMeter = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\ds\data\gold\DimMeter.parquet"))
+				in
+				    Source

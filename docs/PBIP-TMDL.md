@@ -1,0 +1,9 @@
+# Power BI Desktop and TMDL
+
+**VERIFIED** The synthetic Parquet files contain the source columns declared in the two starter table definitions. A test checks both lists in order. The starter folder contains model metadata, an example relationship, M paths and DAX measures. It is a reference for editing a model, not a complete .pbip report or a validated Desktop artefact.
+
+1. **NEEDS-DEVICE-CHECK** Run DS: Build energy data. In Desktop import C:\ds\data\gold\DimMeter.parquet and C:\ds\data\gold\FactDaily.parquet. Change the two M paths if you used another root. Name the tables exactly DimMeter and FactDaily.
+2. **NEEDS-DEVICE-CHECK** Use a single-direction one-to-many relationship from DimMeter[meter_id] to FactDaily[meter_id]. Set day_utc to a date. Apply the example measures one at a time and save as a Power BI project in a short folder such as C:\ds\bi.
+3. **NEEDS-DEVICE-CHECK** Open the generated semantic model definition folder in VS Code. Compare its tables to powerbi/definition/tables. Preserve Desktop-generated lineage, model files and identifiers. Avoid overwriting a whole live project. The TMDL extension covers .tmdl, not .pbir. Keep format-on-save off for TMDL if a DAX expression hangs.
+4. **NEEDS-DEVICE-CHECK** Review the diff. Use CRLF for the Windows project and keep paths below 260 characters even with the long-path registry flag enabled. Use Apply external changes in Desktop where available or close and reopen the project if necessary. Refresh, validate the relationship and create the visuals in Desktop.
+5. **NEEDS-DEVICE-CHECK** Compare 30,000 meter-days, 630 missing intervals and £1,795.56 in the unfiltered report with data/run.json. Avoid publishing or sharing the model until explicitly authorised. [Microsoft project documentation](https://learn.microsoft.com/power-bi/developer/projects/projects-dataset)
